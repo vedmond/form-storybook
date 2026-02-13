@@ -27,11 +27,16 @@ form-storybook/
 │   │   ├── Button.css
 │   │   ├── button.config.json
 │   │   └── button.schema.json
-│   └── textarea/        # Компонент Textarea
-│       ├── Textarea.stories.js
-│       ├── Textarea.css
-│       ├── textarea.config.json
-│       └── textarea.schema.json
+│   ├── textarea/        # Компонент Textarea
+│   │   ├── Textarea.stories.js
+│   │   ├── Textarea.css
+│   │   ├── textarea.config.json
+│   │   └── textarea.schema.json
+│   └── input/           # Компонент Input
+│       ├── Input.stories.js
+│       ├── Input.css
+│       ├── input.config.json
+│       └── input.schema.json
 ├── docs/                # Документация
 └── package.json         # Зависимости проекта
 ```
@@ -78,6 +83,9 @@ form-storybook/
 
 ### Компонент Textarea
 В каталоге **UI/Textarea с JSON-конфигурацией** — поле ввода текста с той же схемой: варианты (default, outline, filled), размеры (small, medium, large), пресеты, цвета (включая placeholder и focus), типографика, resize, состояния disabled/readOnly, события onFocus/onBlur/onInput/onChange. Stories: Playground, все варианты/размеры/пресеты, состояния, экспорт JSON, «Код для копирования», матрица, кастомные размеры, события.
+
+### Компонент Input
+В каталоге **UI/Input с JSON-конфигурацией** — однострочное поле ввода с типами text, number, search, email, tel, password, url. Та же схема: варианты (default, outline, filled, search), размеры (small, medium, large), пресеты. Поддержка иконки поиска (лупа слева) через обёртку `.input-wrap`, атрибуты min/max/step для number, состояния disabled/readOnly/error, события onFocus/onBlur/onInput/onChange. Stories: Playground, все варианты/размеры/пресеты, состояния, типы полей, экспорт JSON, «Код для копирования», матрица, события.
 
 ## 📚 Доступные Stories
 

@@ -270,3 +270,19 @@ iframe.contentWindow.applyButtonConfig({
 - **HTML и CSS** — Storybook: «UI/Textarea с JSON-конфигурацией» → «Код для копирования», вкладки HTML и CSS.
 - **Логика flattenConfig** — в `stories/textarea/Textarea.stories.js`.
 - **Пример конфига** — `stories/textarea/textarea.config.json`.
+
+---
+
+## 11. Компонент Input
+
+Схема встраивания для Input та же: JSON-конфиг → flattenConfig → CSS-переменные в `style` элемента.
+
+- **HTML в iframe:** `<input class="input" type="text" id="...">` или для поиска с иконкой: обёртка `<div class="input-wrap input-wrap--has-leading">`, внутри `<span class="input-icon input-icon--leading">` (SVG лупы) и `<input class="input" type="search">`. Тип задаётся атрибутом `type` (text, number, search, email, tel, password, url); для number при необходимости добавляются атрибуты `min`, `max`, `step`.
+- **CSS:** подключается `Input.css` с переменными `--input-bg`, `--input-color`, `--input-border-color`, `--input-placeholder-color`, `--input-focus-border-color`, `--input-error-border-color`, `--input-font-size`, `--input-padding-y`, `--input-padding-x`, `--input-min-height`, `--input-border-radius` и т.д. Обёртка с иконкой использует те же переменные и классы `.input-wrap`, `.input-icon`, `.input-wrap--has-leading`.
+- **Скрипт в iframe:** логика `flattenConfig` для input (как в `stories/input/Input.stories.js`), слияние с конфигом по умолчанию через `deepMerge`, применение результата к элементу `input` (и при наличии — к обёртке) через `setAttribute('style', ...)`. Конфиг может содержать `inputType`, `colors`, `typography`, `dimensions`, `appearance` (leadingIcon/trailingIcon), `number` (min, max, step), `effects`, `states`, `events`.
+
+**Где взять код Input:**
+
+- **HTML и CSS** — Storybook: «UI/Input с JSON-конфигурацией» → «Код для копирования», вкладки HTML и CSS.
+- **Логика flattenConfig** — в `stories/input/Input.stories.js`.
+- **Пример конфига** — `stories/input/input.config.json`.

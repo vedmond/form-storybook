@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "properties": {
+        "inputType": { "type": "string", "enum": ["text", "number", "search", "email", "tel", "password", "url"] },
+        "colors": { "type": "object" },
+        "typography": { "type": "object" },
+        "dimensions": { "type": "object" },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "leadingIcon": { "type": "string" },
+            "trailingIcon": { "type": "string" }
+          }
+        },
+        "number": {
+          "type": "object",
+          "properties": {
+            "min": {},
+            "max": {},
+            "step": {}
+          }
+        },
+        "effects": { "type": "object" },
+        "states": { "type": "object" },
+        "events": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "enabled": { "type": "boolean" },
+              "logMessage": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "variants": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "colors": { "type": "object" },
+          "appearance": { "type": "object" },
+          "dimensions": { "type": "object" }
+        }
+      }
+    },
+    "sizes": { "type": "object" },
+    "presets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "inputType": { "type": "string" },
+          "appearance": { "type": "object" },
+          "dimensions": { "type": "object" },
+          "effects": { "type": "object" }
+        }
+      }
+    }
+  }
+}
