@@ -1,0 +1,160 @@
+{
+  "$schema": "./button.schema.json",
+  "metadata": {
+    "name": "Button Component",
+    "version": "1.0.0",
+    "description": "Настраиваемая кнопка с JSON-конфигурацией"
+  },
+  "defaults": {
+    "colors": {
+      "background": "#1E88E5",
+      "text": "#FFFFFF",
+      "border": "#0D47A1",
+      "hoverBackground": "#1565C0",
+      "activeBackground": "#0D47A1"
+    },
+    "typography": {
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fontFamily": "Arial, sans-serif",
+      "letterSpacing": 0.5,
+      "textTransform": "none"
+    },
+    "dimensions": {
+      "width": "auto",
+      "height": "auto",
+      "minWidth": 100,
+      "minHeight": 40,
+      "padding": {
+        "vertical": 12,
+        "horizontal": 24
+      },
+      "border": {
+        "width": 2,
+        "radius": 8,
+        "style": "solid"
+      }
+    },
+    "effects": {
+      "shadow": "0px 4px 6px rgba(0, 0, 0, 0.1)",
+      "hoverShadow": "0px 6px 10px rgba(0, 0, 0, 0.15)",
+      "activeShadow": "inset 0px 2px 4px rgba(0, 0, 0, 0.2)",
+      "transition": "all 0.3s ease"
+    },
+    "states": {
+      "disabled": {
+        "opacity": 0.6,
+        "cursor": "not-allowed"
+      }
+    },
+    "events": {
+      "onClick": {
+        "enabled": true,
+        "preventDefault": false,
+        "logMessage": "Button clicked"
+      },
+      "onMouseEnter": {
+        "enabled": true,
+        "logMessage": "Mouse entered button"
+      },
+      "onMouseLeave": {
+        "enabled": true,
+        "logMessage": "Mouse left button"
+      },
+      "onFocus": {
+        "enabled": true,
+        "logMessage": "Button focused"
+      },
+      "onBlur": {
+        "enabled": true,
+        "logMessage": "Button blurred"
+      },
+      "onDoubleClick": {
+        "enabled": false,
+        "logMessage": "Button double clicked"
+      }
+    }
+  },
+  "variants": {
+    "primary": {
+      "name": "Основная",
+      "colors": {
+        "background": "#1E88E5",
+        "hoverBackground": "#1565C0"
+      }
+    },
+    "success": {
+      "name": "Успех",
+      "colors": {
+        "background": "#43A047",
+        "border": "#2E7D32",
+        "hoverBackground": "#2E7D32",
+        "activeBackground": "#1B5E20"
+      }
+    },
+    "danger": {
+      "name": "Опасность",
+      "colors": {
+        "background": "#E53935",
+        "border": "#C62828",
+        "hoverBackground": "#C62828",
+        "activeBackground": "#B71C1C"
+      }
+    },
+    "warning": {
+      "name": "Предупреждение",
+      "colors": {
+        "background": "#FF9800",
+        "text": "#000000",
+        "border": "#F57C00",
+        "hoverBackground": "#F57C00"
+      }
+    },
+    "outline": {
+      "name": "Контурная",
+      "colors": {
+        "background": "transparent",
+        "text": "#1E88E5",
+        "border": "#1E88E5",
+        "hoverBackground": "rgba(30, 136, 229, 0.1)"
+      }
+    }
+  },
+  "sizes": {
+    "small": {
+      "name": "Маленькая",
+      "typography": { "fontSize": 14 },
+      "dimensions": {
+        "padding": { "vertical": 8, "horizontal": 16 }
+      }
+    },
+    "medium": {
+      "name": "Средняя",
+      "typography": { "fontSize": 16 },
+      "dimensions": {
+        "padding": { "vertical": 12, "horizontal": 24 }
+      }
+    },
+    "large": {
+      "name": "Большая",
+      "typography": { "fontSize": 18 },
+      "dimensions": {
+        "padding": { "vertical": 16, "horizontal": 32 }
+      }
+    }
+  },
+  "presets": [
+    {
+      "name": "Скругленная",
+      "dimensions": { "border": { "radius": 30 } }
+    },
+    {
+      "name": "Без тени",
+      "effects": { "shadow": "none", "hoverShadow": "none" }
+    },
+    {
+      "name": "Только тень",
+      "dimensions": { "border": { "width": 0 } }
+    }
+  ]
+}

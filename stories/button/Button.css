@@ -1,0 +1,84 @@
+.btn {
+  /* CSS Custom Properties с fallback значениями */
+  --btn-bg: #1E88E5;
+  --btn-color: #FFFFFF;
+  --btn-border-color: #0D47A1;
+  --btn-border-width: 2px;
+  --btn-border-style: solid;
+  --btn-border-radius: 8px;
+  --btn-font-size: 16px;
+  --btn-font-weight: 600;
+  --btn-font-family: Arial, sans-serif;
+  --btn-letter-spacing: 0.5px;
+  --btn-text-transform: none;
+  --btn-padding-y: 12px;
+  --btn-padding-x: 24px;
+  --btn-width: auto;
+  --btn-height: auto;
+  --btn-min-width: 100px;
+  --btn-min-height: 40px;
+  --btn-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  --btn-hover-bg: #1565C0;
+  --btn-hover-shadow: 0px 6px 10px rgba(0, 0, 0, 0.15);
+  --btn-active-bg: #0D47A1;
+  --btn-active-shadow: inset 0px 2px 4px rgba(0, 0, 0, 0.2);
+  --btn-transition: all 0.3s ease;
+  --btn-disabled-opacity: 0.6;
+  --btn-disabled-cursor: not-allowed;
+
+  /* Применение переменных */
+  background-color: var(--btn-bg);
+  color: var(--btn-color);
+  border: var(--btn-border-width) var(--btn-border-style) var(--btn-border-color);
+  border-radius: var(--btn-border-radius);
+  font-size: var(--btn-font-size);
+  font-weight: var(--btn-font-weight);
+  font-family: var(--btn-font-family);
+  letter-spacing: var(--btn-letter-spacing);
+  text-transform: var(--btn-text-transform);
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  width: var(--btn-width);
+  height: var(--btn-height);
+  min-width: var(--btn-min-width);
+  min-height: var(--btn-min-height);
+  box-shadow: var(--btn-shadow);
+  transition: var(--btn-transition);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.4;
+  text-decoration: none;
+  text-align: center;
+  user-select: none;
+}
+
+.btn:hover {
+  background-color: var(--btn-hover-bg);
+  box-shadow: var(--btn-hover-shadow);
+}
+
+.btn:active {
+  background-color: var(--btn-active-bg);
+  box-shadow: var(--btn-active-shadow);
+}
+
+.btn:disabled,
+.btn[disabled] {
+  opacity: var(--btn-disabled-opacity);
+  cursor: var(--btn-disabled-cursor);
+  pointer-events: none;
+}
+
+/* Класс для отображения JSON конфигурации */
+.btn__json-preview {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  white-space: pre-wrap;
+  font-size: 12px;
+  overflow-x: auto;
+}
