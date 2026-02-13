@@ -22,16 +22,21 @@ form-storybook/
 │   ├── main.js          # Конфигурация Storybook
 │   └── preview.js       # Preview настройки (backgrounds, viewports)
 ├── stories/
-│   └── button/          # Компонент Button
-│       ├── Button.stories.js  # Stories (10 вариантов)
-│       ├── Button.css         # CSS с Custom Properties
-│       ├── button.config.json # JSON-конфигурация
-│       └── button.schema.json # JSON Schema для валидации
+│   ├── button/          # Компонент Button
+│   │   ├── Button.stories.js
+│   │   ├── Button.css
+│   │   ├── button.config.json
+│   │   └── button.schema.json
+│   └── textarea/        # Компонент Textarea
+│       ├── Textarea.stories.js
+│       ├── Textarea.css
+│       ├── textarea.config.json
+│       └── textarea.schema.json
 ├── docs/                # Документация
 └── package.json         # Зависимости проекта
 ```
 
-Каждый UI-компонент лежит в своей папке внутри `stories/` (например, `stories/button/`). Так удобно добавлять новые компоненты (input, card и т.д.) без захламления корня `stories/`.
+Каждый UI-компонент лежит в своей папке внутри `stories/` (button, textarea и т.д.). Схема одна: JSON-конфиг, CSS Custom Properties, Storybook Controls, stories и вкладка «Код для копирования».
 
 ## ✨ Возможности
 
@@ -70,6 +75,9 @@ form-storybook/
 - onFocus / onBlur - фокус/потеря фокуса
 - onDoubleClick - двойной клик
 - Все события логируются в панель Actions
+
+### Компонент Textarea
+В каталоге **UI/Textarea с JSON-конфигурацией** — поле ввода текста с той же схемой: варианты (default, outline, filled), размеры (small, medium, large), пресеты, цвета (включая placeholder и focus), типографика, resize, состояния disabled/readOnly, события onFocus/onBlur/onInput/onChange. Stories: Playground, все варианты/размеры/пресеты, состояния, экспорт JSON, «Код для копирования», матрица, кастомные размеры, события.
 
 ## 📚 Доступные Stories
 

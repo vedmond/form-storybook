@@ -1,0 +1,88 @@
+.textarea {
+  /* CSS Custom Properties с fallback значениями */
+  --textarea-bg: #FFFFFF;
+  --textarea-color: #333333;
+  --textarea-border-color: #CCCCCC;
+  --textarea-placeholder-color: #999999;
+  --textarea-focus-border-color: #1E88E5;
+  --textarea-border-width: 1px;
+  --textarea-border-style: solid;
+  --textarea-border-radius: 8px;
+  --textarea-font-size: 16px;
+  --textarea-font-weight: 400;
+  --textarea-font-family: Arial, sans-serif;
+  --textarea-letter-spacing: 0;
+  --textarea-line-height: 1.5;
+  --textarea-padding-y: 12px;
+  --textarea-padding-x: 16px;
+  --textarea-width: 100%;
+  --textarea-min-height: 120px;
+  --textarea-min-width: 200px;
+  --textarea-max-width: none;
+  --textarea-max-height: none;
+  --textarea-shadow: 0px 1px 3px rgba(0, 0, 0, 0.08);
+  --textarea-focus-shadow: 0px 0px 0px 3px rgba(30, 136, 229, 0.2);
+  --textarea-transition: all 0.2s ease;
+  --textarea-disabled-opacity: 0.6;
+  --textarea-disabled-cursor: not-allowed;
+  --textarea-readonly-opacity: 0.9;
+  --textarea-readonly-cursor: default;
+  --textarea-resize: vertical;
+
+  /* Применение переменных */
+  background-color: var(--textarea-bg);
+  color: var(--textarea-color);
+  border: var(--textarea-border-width) var(--textarea-border-style) var(--textarea-border-color);
+  border-radius: var(--textarea-border-radius);
+  font-size: var(--textarea-font-size);
+  font-weight: var(--textarea-font-weight);
+  font-family: var(--textarea-font-family);
+  letter-spacing: var(--textarea-letter-spacing);
+  line-height: var(--textarea-line-height);
+  padding: var(--textarea-padding-y) var(--textarea-padding-x);
+  width: var(--textarea-width);
+  min-height: var(--textarea-min-height);
+  min-width: var(--textarea-min-width);
+  max-width: var(--textarea-max-width);
+  max-height: var(--textarea-max-height);
+  box-shadow: var(--textarea-shadow);
+  transition: var(--textarea-transition);
+  resize: var(--textarea-resize);
+  display: block;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.textarea::placeholder {
+  color: var(--textarea-placeholder-color);
+}
+
+.textarea:focus {
+  border-color: var(--textarea-focus-border-color);
+  box-shadow: var(--textarea-focus-shadow);
+}
+
+.textarea:disabled,
+.textarea[disabled] {
+  opacity: var(--textarea-disabled-opacity);
+  cursor: var(--textarea-disabled-cursor);
+  pointer-events: none;
+}
+
+.textarea[readonly] {
+  opacity: var(--textarea-readonly-opacity);
+  cursor: var(--textarea-readonly-cursor);
+  background-color: var(--textarea-bg);
+}
+
+.textarea__json-preview {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  white-space: pre-wrap;
+  font-size: 12px;
+  overflow-x: auto;
+}

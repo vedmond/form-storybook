@@ -254,4 +254,19 @@ iframe.contentWindow.applyButtonConfig({
 - **Логика flattenConfig и deepMerge** — в `stories/button/Button.stories.js`; при встраивании в iframe её нужно вынести в отдельный скрипт или скопировать в скрипт страницы iframe.
 - **Пример полного конфига** — `stories/button/button.config.json` или вкладка JSON в «Код для копирования».
 
-Документ описывает использование и встраивание компонента в iframe и передачу данных из приложения в iframe с использованием этого функционала.
+---
+
+## 10. Компонент Textarea
+
+Схема встраивания и передачи данных для Textarea та же, что для Button.
+
+- **HTML в iframe:** `<textarea class="textarea" id="...">...</textarea>` (и при необходимости `<label>`).
+- **CSS:** подключается `Textarea.css` с переменными `--textarea-bg`, `--textarea-color`, `--textarea-border-color`, `--textarea-placeholder-color`, `--textarea-focus-border-color`, `--textarea-font-size`, `--textarea-padding-y`, `--textarea-padding-x`, `--textarea-min-height`, `--textarea-resize` и т.д.
+- **Скрипт в iframe:** логика `flattenConfig` для textarea (преобразование JSON в строку CSS-переменных) и применение к элементу `textarea` через `setAttribute('style', ...)`. Конфиг по умолчанию и слияние через `deepMerge` — по тому же принципу, что для кнопки.
+- **Передача из приложения:** postMessage с `type: 'TEXTAREA_STYLE_UPDATE'` и `payload: { ...config }` или вызов глобальной функции в iframe с конфигом. Формат конфига — как в `stories/textarea/textarea.config.json` (defaults, variants, sizes, presets, events).
+
+**Где взять код Textarea:**
+
+- **HTML и CSS** — Storybook: «UI/Textarea с JSON-конфигурацией» → «Код для копирования», вкладки HTML и CSS.
+- **Логика flattenConfig** — в `stories/textarea/Textarea.stories.js`.
+- **Пример конфига** — `stories/textarea/textarea.config.json`.
