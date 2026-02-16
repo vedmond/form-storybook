@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "properties": {
+        "labelPosition": { "type": "string", "enum": ["left", "right", "none"] },
+        "colors": {
+          "type": "object",
+          "properties": {
+            "border": { "type": "string" },
+            "fill": { "type": "string" },
+            "focusRing": { "type": "string" },
+            "label": { "type": "string" }
+          }
+        },
+        "dimensions": {
+          "type": "object",
+          "properties": {
+            "circleSize": { "type": "number" },
+            "borderWidth": { "type": "number" },
+            "gap": { "type": "number" }
+          }
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "showFill": { "type": "boolean" }
+          }
+        },
+        "typography": { "type": "object" },
+        "effects": { "type": "object" },
+        "states": { "type": "object" },
+        "events": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "enabled": { "type": "boolean" },
+              "logMessage": { "type": "string" }
+            }
+          }
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": { "type": "string" },
+              "label": { "type": "string" }
+            }
+          }
+        },
+        "groupName": { "type": "string" },
+        "checkedValue": { "type": "string" }
+      }
+    },
+    "variants": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "colors": { "type": "object" },
+          "appearance": { "type": "object" },
+          "dimensions": { "type": "object" }
+        }
+      }
+    },
+    "sizes": { "type": "object" },
+    "presets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "dimensions": { "type": "object" },
+          "appearance": { "type": "object" }
+        }
+      }
+    }
+  }
+}

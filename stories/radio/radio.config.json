@@ -1,0 +1,93 @@
+{
+  "$schema": "./radio.schema.json",
+  "metadata": {
+    "name": "Radio Component",
+    "version": "1.0.0",
+    "description": "Настраиваемая радиокнопка с JSON-конфигурацией: размер круга, толщина и цвет обводки, внутренняя заливка, позиция лейбла"
+  },
+  "defaults": {
+    "labelPosition": "right",
+    "colors": {
+      "border": "#333333",
+      "fill": "#1E88E5",
+      "focusRing": "rgba(30, 136, 229, 0.4)",
+      "label": "#333333"
+    },
+    "dimensions": {
+      "circleSize": 20,
+      "borderWidth": 2,
+      "gap": 10,
+      "groupGap": 12
+    },
+    "appearance": {
+      "showFill": true
+    },
+    "typography": {
+      "fontSize": 16,
+      "fontWeight": 400,
+      "fontFamily": "Arial, sans-serif"
+    },
+    "effects": {
+      "transition": "all 0.2s ease"
+    },
+    "states": {
+      "disabled": {
+        "opacity": 0.6,
+        "cursor": "not-allowed"
+      }
+    },
+    "events": {
+      "onChange": { "enabled": true, "logMessage": "Radio changed" },
+      "onFocus": { "enabled": true, "logMessage": "Radio focused" },
+      "onBlur": { "enabled": true, "logMessage": "Radio blurred" }
+    },
+    "options": [
+      { "value": "opt1", "label": "Вариант 1" },
+      { "value": "opt2", "label": "Вариант 2" },
+      { "value": "opt3", "label": "Вариант 3" }
+    ],
+    "groupName": "radio-group",
+    "checkedValue": "opt1"
+  },
+  "variants": {
+    "default": {
+      "name": "По умолчанию",
+      "colors": { "border": "#333333", "fill": "#1E88E5" }
+    },
+    "primary": {
+      "name": "Основной",
+      "colors": { "border": "#1E88E5", "fill": "#1E88E5" }
+    },
+    "success": {
+      "name": "Успех",
+      "colors": { "border": "#43A047", "fill": "#43A047" }
+    },
+    "outline": {
+      "name": "Контур",
+      "colors": { "border": "#1E88E5", "fill": "transparent" },
+      "appearance": { "showFill": true }
+    }
+  },
+  "sizes": {
+    "small": {
+      "name": "Маленький",
+      "dimensions": { "circleSize": 16, "borderWidth": 1.5, "gap": 8 },
+      "typography": { "fontSize": 14 }
+    },
+    "medium": {
+      "name": "Средний",
+      "dimensions": { "circleSize": 20, "borderWidth": 2, "gap": 10 },
+      "typography": { "fontSize": 16 }
+    },
+    "large": {
+      "name": "Большой",
+      "dimensions": { "circleSize": 24, "borderWidth": 2.5, "gap": 12 },
+      "typography": { "fontSize": 18 }
+    }
+  },
+  "presets": [
+    { "name": "Крупный круг", "dimensions": { "circleSize": 28, "borderWidth": 3 } },
+    { "name": "Без заливки", "appearance": { "showFill": false } },
+    { "name": "Тонкая обводка", "dimensions": { "borderWidth": 1 } }
+  ]
+}

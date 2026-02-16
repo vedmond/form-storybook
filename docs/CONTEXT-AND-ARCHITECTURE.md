@@ -27,14 +27,26 @@ form-storybook/
 │   │   ├── Button.css
 │   │   ├── button.config.json
 │   │   └── button.schema.json
-│   └── textarea/        # Компонент Textarea
-│       ├── Textarea.stories.js
-│       ├── Textarea.css
-│       ├── textarea.config.json
-│       └── textarea.schema.json
+│   ├── textarea/        # Компонент Textarea
+│   │   ├── Textarea.stories.js
+│   │   ├── Textarea.css
+│   │   ├── textarea.config.json
+│   │   └── textarea.schema.json
+│   ├── radio/           # Компонент Radio
+│   │   ├── Radio.stories.js
+│   │   ├── Radio.css
+│   │   ├── radio.config.json
+│   │   └── radio.schema.json
+│   └── checkbox/        # Компонент Checkbox
+│       ├── Checkbox.stories.js
+│       ├── Checkbox.css
+│       ├── checkbox.config.json
+│       └── checkbox.schema.json
 ├── docs/
 │   ├── CONTEXT-AND-ARCHITECTURE.md  # этот файл
 │   ├── IFRAME-EMBEDDING.md          # встраивание в iframe, postMessage
+│   ├── RADIO-COMPONENT.md           # описание компонента Radio, группа кнопок
+│   ├── CHECKBOX-COMPONENT.md        # описание компонента Checkbox, группа с множественным выбором
 │   └── plan.md                     # планы (например, по Textarea)
 ├── README.md
 ├── BUGFIX.md
@@ -104,6 +116,8 @@ form-storybook/
 - **Button (полный эталон):** [stories/button/](../stories/button/) — flattenConfig с маппингом для кнопки, все stories, CodeToCopy с вкладками, обработка событий.
 - **Textarea (та же схема):** [stories/textarea/](../stories/textarea/) — flattenConfig для textarea (placeholder, focusBorder, resize, readonly), те же типы stories, свои варианты/размеры/пресеты.
 - **Встраивание в iframe:** [docs/IFRAME-EMBEDDING.md](IFRAME-EMBEDDING.md).
+- **Компонент Radio (группа, options):** [docs/RADIO-COMPONENT.md](RADIO-COMPONENT.md).
+- **Компонент Checkbox (группа, options, checkedValues):** [docs/CHECKBOX-COMPONENT.md](CHECKBOX-COMPONENT.md), [stories/checkbox/](../stories/checkbox/).
 - **Исправление бага с Controls (неприменение стилей):** [BUGFIX.md](../BUGFIX.md) — причина была в несовпадении имён CSS-переменных между flattenConfig и CSS.
 
 ---

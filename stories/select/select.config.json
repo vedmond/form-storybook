@@ -1,0 +1,188 @@
+{
+  "$schema": "./select.schema.json",
+  "metadata": {
+    "name": "Select Component",
+    "version": "1.0.0",
+    "description": "Выпадающий список с двумя режимами: нативный и кастомный"
+  },
+  "defaults": {
+    "mode": "native",
+    "placeholder": "Выберите опцию",
+    "selectedValue": "",
+    "colors": {
+      "background": "#FFFFFF",
+      "text": "#333333",
+      "border": "#CCCCCC",
+      "focusBorder": "#1E88E5",
+      "placeholder": "#999999",
+      "optionHoverBg": "#F5F5F5",
+      "optionSelectedBg": "#E3F2FD",
+      "arrow": "#666666"
+    },
+    "typography": {
+      "fontSize": 16,
+      "fontWeight": 400,
+      "fontFamily": "Arial, sans-serif",
+      "letterSpacing": 0
+    },
+    "dimensions": {
+      "width": "100%",
+      "minHeight": 44,
+      "minWidth": 200,
+      "maxWidth": "none",
+      "padding": {
+        "vertical": 10,
+        "horizontal": 16
+      },
+      "border": {
+        "width": 1,
+        "radius": 8,
+        "style": "solid"
+      },
+      "dropdownMaxHeight": 300,
+      "optionPadding": {
+        "vertical": 10,
+        "horizontal": 16
+      }
+    },
+    "arrow": {
+      "show": true,
+      "size": 12,
+      "position": "right"
+    },
+    "effects": {
+      "shadow": "0px 1px 3px rgba(0, 0, 0, 0.08)",
+      "focusShadow": "0px 0px 0px 3px rgba(30, 136, 229, 0.2)",
+      "transition": "all 0.2s ease",
+      "dropdownShadow": "0px 4px 12px rgba(0, 0, 0, 0.15)"
+    },
+    "states": {
+      "disabled": {
+        "opacity": 0.6,
+        "cursor": "not-allowed"
+      },
+      "error": {
+        "borderColor": "#E53935"
+      }
+    },
+    "events": {
+      "onChange": { "enabled": true, "logMessage": "Select changed" },
+      "onFocus": { "enabled": true, "logMessage": "Select focused" },
+      "onBlur": { "enabled": true, "logMessage": "Select blurred" },
+      "onClick": { "enabled": false, "logMessage": "Select clicked" }
+    },
+    "options": [
+      { "value": "opt1", "label": "Вариант 1" },
+      { "value": "opt2", "label": "Вариант 2" },
+      { "value": "opt3", "label": "Вариант 3" }
+    ]
+  },
+  "variants": {
+    "default": {
+      "name": "По умолчанию",
+      "colors": {
+        "background": "#FFFFFF",
+        "border": "#CCCCCC",
+        "focusBorder": "#1E88E5"
+      }
+    },
+    "outline": {
+      "name": "Контурная",
+      "colors": {
+        "background": "transparent",
+        "text": "#333333",
+        "border": "#1E88E5",
+        "focusBorder": "#1565C0"
+      }
+    },
+    "filled": {
+      "name": "Заливка",
+      "colors": {
+        "background": "#F5F5F5",
+        "border": "#E0E0E0",
+        "focusBorder": "#1E88E5"
+      }
+    },
+    "primary": {
+      "name": "Основной",
+      "colors": {
+        "background": "#FFFFFF",
+        "border": "#1E88E5",
+        "focusBorder": "#1565C0"
+      }
+    }
+  },
+  "sizes": {
+    "small": {
+      "name": "Маленький",
+      "typography": { "fontSize": 14 },
+      "dimensions": {
+        "minHeight": 36,
+        "padding": {
+          "vertical": 8,
+          "horizontal": 12
+        },
+        "optionPadding": {
+          "vertical": 8,
+          "horizontal": 12
+        }
+      },
+      "arrow": { "size": 10 }
+    },
+    "medium": {
+      "name": "Средний",
+      "typography": { "fontSize": 16 },
+      "dimensions": {
+        "minHeight": 44,
+        "padding": {
+          "vertical": 10,
+          "horizontal": 16
+        },
+        "optionPadding": {
+          "vertical": 10,
+          "horizontal": 16
+        }
+      },
+      "arrow": { "size": 12 }
+    },
+    "large": {
+      "name": "Большой",
+      "typography": { "fontSize": 18 },
+      "dimensions": {
+        "minHeight": 52,
+        "padding": {
+          "vertical": 12,
+          "horizontal": 20
+        },
+        "optionPadding": {
+          "vertical": 12,
+          "horizontal": 20
+        }
+      },
+      "arrow": { "size": 14 }
+    }
+  },
+  "presets": [
+    {
+      "name": "Скругленный",
+      "dimensions": {
+        "border": {
+          "radius": 24
+        }
+      }
+    },
+    {
+      "name": "С тенью",
+      "effects": {
+        "shadow": "0px 4px 12px rgba(0, 0, 0, 0.15)",
+        "focusShadow": "0px 4px 16px rgba(30, 136, 229, 0.3)"
+      }
+    },
+    {
+      "name": "Без стрелки",
+      "arrow": {
+        "show": false
+      }
+    }
+  ]
+}

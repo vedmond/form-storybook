@@ -32,11 +32,26 @@ form-storybook/
 │   │   ├── Textarea.css
 │   │   ├── textarea.config.json
 │   │   └── textarea.schema.json
-│   └── input/           # Компонент Input
-│       ├── Input.stories.js
-│       ├── Input.css
-│       ├── input.config.json
-│       └── input.schema.json
+│   ├── input/           # Компонент Input
+│   │   ├── Input.stories.js
+│   │   ├── Input.css
+│   │   ├── input.config.json
+│   │   └── input.schema.json
+│   ├── radio/           # Компонент Radio
+│   │   ├── Radio.stories.js
+│   │   ├── Radio.css
+│   │   ├── radio.config.json
+│   │   └── radio.schema.json
+│   ├── checkbox/        # Компонент Checkbox
+│   │   ├── Checkbox.stories.js
+│   │   ├── Checkbox.css
+│   │   ├── checkbox.config.json
+│   │   └── checkbox.schema.json
+│   └── select/          # Компонент Select
+│       ├── Select.stories.js
+│       ├── Select.css
+│       ├── select.config.json
+│       └── select.schema.json
 ├── docs/                # Документация
 └── package.json         # Зависимости проекта
 ```
@@ -86,6 +101,19 @@ form-storybook/
 
 ### Компонент Input
 В каталоге **UI/Input с JSON-конфигурацией** — однострочное поле ввода с типами text, number, search, email, tel, password, url. Та же схема: варианты (default, outline, filled, search), размеры (small, medium, large), пресеты. Поддержка иконки поиска (лупа слева) через обёртку `.input-wrap`, атрибуты min/max/step для number, состояния disabled/readOnly/error, события onFocus/onBlur/onInput/onChange. Stories: Playground, все варианты/размеры/пресеты, состояния, типы полей, экспорт JSON, «Код для копирования», матрица, события.
+
+### Компонент Radio
+В каталоге **UI/Radio с JSON-конфигурацией** — радиокнопка с настраиваемой окружностью: размер круга, толщина и цвет обводки, внутренняя заливка (при выборе), позиция лейбла (слева / справа / без). Группа радио: общий `name`, массив `options` задаёт количество и подписи. Варианты, размеры, пресеты; состояния default/checked/disabled. Подробно: [docs/RADIO-COMPONENT.md](docs/RADIO-COMPONENT.md).
+
+### Компонент Checkbox
+В каталоге **UI/Checkbox с JSON-конфигурацией** — чекбокс с настраиваемым квадратом: размер, толщина обводки, галочка при выборе, позиция лейбла (слева / справа / без). Группа чекбоксов: общий `name`, массив `options`, множественный выбор через `checkedValues`. Варианты, размеры, пресеты; состояния default/checked/disabled. Подробно: [docs/CHECKBOX-COMPONENT.md](docs/CHECKBOX-COMPONENT.md).
+
+### Компонент Select
+В каталоге **UI/Select с JSON-конфигурацией** — выпадающий список с **двумя режимами работы**:
+- **Native (нативный)** — стандартный `<select>` с кастомной стилизацией через CSS-переменные. Преимущества: доступность, мобильная совместимость, не требует JavaScript.
+- **Custom (кастомный)** — полностью настраиваемый dropdown с button-trigger и div-опциями. Преимущества: полный контроль над стилями, анимации, единообразие на всех платформах.
+
+Массив `options` задаёт список вариантов `[{ value, label }, ...]`, `selectedValue` определяет выбранную опцию. Варианты (default, outline, filled, primary), размеры (small, medium, large), пресеты (скругленный, с тенью, без стрелки). Состояния: default, selected, disabled, error. Полная документация: [docs/SELECT-COMPONENT.md](docs/SELECT-COMPONENT.md).
 
 ## 📚 Доступные Stories
 

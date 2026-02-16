@@ -1,0 +1,316 @@
+/* Select Component Styles */
+
+/* ========== Общие переменные ========== */
+:root {
+  --select-width: 100%;
+  --select-min-height: 44px;
+  --select-min-width: 200px;
+  --select-max-width: none;
+  
+  --select-bg: #FFFFFF;
+  --select-color: #333333;
+  --select-border-color: #CCCCCC;
+  --select-focus-border: #1E88E5;
+  --select-placeholder-color: #999999;
+  
+  --select-padding-y: 10px;
+  --select-padding-x: 16px;
+  
+  --select-border-width: 1px;
+  --select-border-radius: 8px;
+  --select-border-style: solid;
+  
+  --select-font-size: 16px;
+  --select-font-weight: 400;
+  --select-font-family: Arial, sans-serif;
+  --select-letter-spacing: 0;
+  
+  --select-shadow: 0px 1px 3px rgba(0, 0, 0, 0.08);
+  --select-focus-shadow: 0px 0px 0px 3px rgba(30, 136, 229, 0.2);
+  --select-transition: all 0.2s ease;
+  
+  --select-disabled-opacity: 0.6;
+  --select-disabled-cursor: not-allowed;
+  --select-error-border: #E53935;
+  
+  --select-arrow-size: 12px;
+  --select-arrow-color: #666666;
+  
+  --select-dropdown-max-height: 300px;
+  --select-dropdown-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+  --select-option-hover-bg: #F5F5F5;
+  --select-option-selected-bg: #E3F2FD;
+  --select-option-padding-y: 10px;
+  --select-option-padding-x: 16px;
+}
+
+/* ========== Общая обёртка ========== */
+.select-wrap {
+  display: inline-block;
+  width: var(--select-width);
+  min-width: var(--select-min-width);
+  max-width: var(--select-max-width);
+  box-sizing: border-box;
+}
+
+/* ========== НАТИВНЫЙ РЕЖИМ ========== */
+
+.select-native-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.select-native {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  
+  width: 100%;
+  min-height: var(--select-min-height);
+  padding: var(--select-padding-y) var(--select-padding-x);
+  padding-right: calc(var(--select-padding-x) * 2 + var(--select-arrow-size));
+  
+  background-color: var(--select-bg);
+  color: var(--select-color);
+  
+  border: var(--select-border-width) var(--select-border-style) var(--select-border-color);
+  border-radius: var(--select-border-radius);
+  
+  font-size: var(--select-font-size);
+  font-weight: var(--select-font-weight);
+  font-family: var(--select-font-family);
+  letter-spacing: var(--select-letter-spacing);
+  
+  box-shadow: var(--select-shadow);
+  transition: var(--select-transition);
+  
+  cursor: pointer;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.select-native:focus {
+  border-color: var(--select-focus-border);
+  box-shadow: var(--select-focus-shadow);
+}
+
+.select-native:disabled {
+  opacity: var(--select-disabled-opacity);
+  cursor: var(--select-disabled-cursor);
+}
+
+.select-native.select-native--error {
+  border-color: var(--select-error-border);
+}
+
+/* Стрелка для нативного select */
+.select-native-arrow {
+  position: absolute;
+  right: var(--select-padding-x);
+  top: 50%;
+  transform: translateY(-50%);
+  
+  width: var(--select-arrow-size);
+  height: var(--select-arrow-size);
+  
+  color: var(--select-arrow-color);
+  font-size: var(--select-arrow-size);
+  line-height: var(--select-arrow-size);
+  
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Placeholder styling */
+.select-native option[value=""][disabled] {
+  color: var(--select-placeholder-color);
+}
+
+/* ========== КАСТОМНЫЙ РЕЖИМ ========== */
+
+.select-custom {
+  position: relative;
+  width: 100%;
+}
+
+/* Trigger (основное поле) */
+.select-custom__trigger {
+  width: 100%;
+  min-height: var(--select-min-height);
+  padding: var(--select-padding-y) var(--select-padding-x);
+  padding-right: calc(var(--select-padding-x) * 2 + var(--select-arrow-size));
+  
+  background-color: var(--select-bg);
+  color: var(--select-color);
+  
+  border: var(--select-border-width) var(--select-border-style) var(--select-border-color);
+  border-radius: var(--select-border-radius);
+  
+  font-size: var(--select-font-size);
+  font-weight: var(--select-font-weight);
+  font-family: var(--select-font-family);
+  letter-spacing: var(--select-letter-spacing);
+  text-align: left;
+  
+  box-shadow: var(--select-shadow);
+  transition: var(--select-transition);
+  
+  cursor: pointer;
+  outline: none;
+  box-sizing: border-box;
+  
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.select-custom__trigger:focus,
+.select-custom--open .select-custom__trigger {
+  border-color: var(--select-focus-border);
+  box-shadow: var(--select-focus-shadow);
+}
+
+.select-custom__trigger:disabled {
+  opacity: var(--select-disabled-opacity);
+  cursor: var(--select-disabled-cursor);
+}
+
+.select-custom.select-custom--error .select-custom__trigger {
+  border-color: var(--select-error-border);
+}
+
+/* Value text */
+.select-custom__value {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.select-custom__value--placeholder {
+  color: var(--select-placeholder-color);
+}
+
+/* Стрелка для кастомного select */
+.select-custom__arrow {
+  position: absolute;
+  right: var(--select-padding-x);
+  top: 50%;
+  transform: translateY(-50%);
+  
+  width: var(--select-arrow-size);
+  height: var(--select-arrow-size);
+  
+  color: var(--select-arrow-color);
+  font-size: var(--select-arrow-size);
+  line-height: var(--select-arrow-size);
+  
+  transition: transform 0.2s ease;
+  pointer-events: none;
+  user-select: none;
+}
+
+.select-custom--open .select-custom__arrow {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* Dropdown (выпадающий список) */
+.select-custom__dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  
+  max-height: var(--select-dropdown-max-height);
+  overflow-y: auto;
+  
+  background: var(--select-bg);
+  border: var(--select-border-width) solid var(--select-border-color);
+  border-radius: var(--select-border-radius);
+  box-shadow: var(--select-dropdown-shadow);
+  
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: var(--select-transition);
+  
+  box-sizing: border-box;
+}
+
+.select-custom__dropdown--open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Опции */
+.select-custom__option {
+  padding: var(--select-option-padding-y) var(--select-option-padding-x);
+  
+  color: var(--select-color);
+  font-size: var(--select-font-size);
+  font-family: var(--select-font-family);
+  
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  
+  box-sizing: border-box;
+}
+
+.select-custom__option:hover {
+  background-color: var(--select-option-hover-bg);
+}
+
+.select-custom__option--selected {
+  background-color: var(--select-option-selected-bg);
+  font-weight: 600;
+}
+
+.select-custom__option:active {
+  background-color: var(--select-option-selected-bg);
+}
+
+/* Скроллбар для dropdown */
+.select-custom__dropdown::-webkit-scrollbar {
+  width: 8px;
+}
+
+.select-custom__dropdown::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.select-custom__dropdown::-webkit-scrollbar-thumb {
+  background: #CCCCCC;
+  border-radius: 4px;
+}
+
+.select-custom__dropdown::-webkit-scrollbar-thumb:hover {
+  background: #999999;
+}
+
+/* ========== Состояния ========== */
+
+.select-wrap.select--disabled .select-native,
+.select-wrap.select--disabled .select-custom__trigger {
+  opacity: var(--select-disabled-opacity);
+  cursor: var(--select-disabled-cursor);
+}
+
+.select-wrap.select--error .select-native {
+  border-color: var(--select-error-border);
+}
+
+.select-wrap.select--error .select-custom__trigger {
+  border-color: var(--select-error-border);
+}
+
+/* ========== Адаптивность ========== */
+
+@media (max-width: 768px) {
+  .select-custom__dropdown {
+    max-height: 250px;
+  }
+}

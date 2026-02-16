@@ -286,3 +286,20 @@ iframe.contentWindow.applyButtonConfig({
 - **HTML и CSS** — Storybook: «UI/Input с JSON-конфигурацией» → «Код для копирования», вкладки HTML и CSS.
 - **Логика flattenConfig** — в `stories/input/Input.stories.js`.
 - **Пример конфига** — `stories/input/input.config.json`.
+
+---
+
+## 12. Компонент Radio
+
+Схема та же: JSON-конфиг → flattenConfig → CSS-переменные в `style` контейнера группы или обёртки.
+
+- **HTML в iframe:** группа радио — контейнер `<div class="radio-group">`, внутри для каждой опции: `<label class="radio-wrap">` (при позиции лейбла слева — добавить класс `radio-wrap--label-left`, без лейбла — `radio-wrap--no-label`), внутри `<input type="radio" class="radio" name="…" value="…">` и `<span class="radio-label__text">Текст</span>`. У всех инпутов один и тот же атрибут `name`. При отключённой внутренней заливке — класс `radio--no-fill` на инпуте.
+- **CSS:** подключается `Radio.css` с переменными `--radio-size`, `--radio-border-width`, `--radio-border-color`, `--radio-fill-color`, `--radio-gap`, `--radio-group-gap`, `--radio-label-font-size`, `--radio-label-color`, `--radio-focus-ring`, `--radio-disabled-opacity` и т.д.
+- **Скрипт в iframe:** логика `flattenConfig` для radio (как в `stories/radio/Radio.stories.js`), слияние через `deepMerge`, применение стиля к `.radio-group` или к каждой обёртке. Конфиг может содержать `labelPosition`, `colors`, `dimensions` (circleSize, borderWidth, gap, groupGap), `appearance.showFill`, `typography`, `options`, `groupName`, `checkedValue`, `states`, `events`.
+
+**Где взять код Radio:**
+
+- **HTML и CSS** — Storybook: «UI/Radio с JSON-конфигурацией» → «Код для копирования», вкладки HTML и CSS.
+- **Логика flattenConfig** — в `stories/radio/Radio.stories.js`.
+- **Пример конфига** — `stories/radio/radio.config.json`.
+- **Подробное описание группы и смены количества элементов** — [docs/RADIO-COMPONENT.md](RADIO-COMPONENT.md).

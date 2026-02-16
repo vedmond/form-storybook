@@ -1,0 +1,169 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["metadata", "defaults"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "properties": {
+        "mode": { "type": "string", "enum": ["native", "custom"] },
+        "placeholder": { "type": "string" },
+        "selectedValue": { "type": "string" },
+        "colors": {
+          "type": "object",
+          "properties": {
+            "background": { "type": "string" },
+            "text": { "type": "string" },
+            "border": { "type": "string" },
+            "focusBorder": { "type": "string" },
+            "placeholder": { "type": "string" },
+            "optionHoverBg": { "type": "string" },
+            "optionSelectedBg": { "type": "string" },
+            "arrow": { "type": "string" }
+          }
+        },
+        "typography": {
+          "type": "object",
+          "properties": {
+            "fontSize": { "type": "number" },
+            "fontWeight": { "type": "number" },
+            "fontFamily": { "type": "string" },
+            "letterSpacing": { "type": "number" }
+          }
+        },
+        "dimensions": {
+          "type": "object",
+          "properties": {
+            "width": { "oneOf": [{ "type": "string" }, { "type": "number" }] },
+            "minHeight": { "type": "number" },
+            "minWidth": { "type": "number" },
+            "maxWidth": { "oneOf": [{ "type": "string" }, { "type": "number" }] },
+            "padding": {
+              "type": "object",
+              "properties": {
+                "vertical": { "type": "number" },
+                "horizontal": { "type": "number" }
+              }
+            },
+            "border": {
+              "type": "object",
+              "properties": {
+                "width": { "type": "number" },
+                "radius": { "type": "number" },
+                "style": { "type": "string" }
+              }
+            },
+            "dropdownMaxHeight": { "type": "number" },
+            "optionPadding": {
+              "type": "object",
+              "properties": {
+                "vertical": { "type": "number" },
+                "horizontal": { "type": "number" }
+              }
+            }
+          }
+        },
+        "arrow": {
+          "type": "object",
+          "properties": {
+            "show": { "type": "boolean" },
+            "size": { "type": "number" },
+            "position": { "type": "string" }
+          }
+        },
+        "effects": {
+          "type": "object",
+          "properties": {
+            "shadow": { "type": "string" },
+            "focusShadow": { "type": "string" },
+            "transition": { "type": "string" },
+            "dropdownShadow": { "type": "string" }
+          }
+        },
+        "states": {
+          "type": "object",
+          "properties": {
+            "disabled": {
+              "type": "object",
+              "properties": {
+                "opacity": { "type": "number" },
+                "cursor": { "type": "string" }
+              }
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "borderColor": { "type": "string" }
+              }
+            }
+          }
+        },
+        "events": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "enabled": { "type": "boolean" },
+              "logMessage": { "type": "string" }
+            }
+          }
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": { "type": "string" },
+              "label": { "type": "string" }
+            },
+            "required": ["value", "label"]
+          }
+        }
+      }
+    },
+    "variants": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "colors": { "type": "object" },
+          "dimensions": { "type": "object" },
+          "arrow": { "type": "object" }
+        }
+      }
+    },
+    "sizes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "typography": { "type": "object" },
+          "dimensions": { "type": "object" },
+          "arrow": { "type": "object" }
+        }
+      }
+    },
+    "presets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "dimensions": { "type": "object" },
+          "effects": { "type": "object" },
+          "arrow": { "type": "object" }
+        }
+      }
+    }
+  }
+}
